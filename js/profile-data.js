@@ -1,6 +1,6 @@
 /**
  * 本檔案由 scripts/sync_profile.py 自動生成，請勿手動編輯。
- * 資料來源：v1.0.0-signed-ssot.json（僅包含 visibility: public 欄位，證照編號預設不公開）
+ * 資料來源：v1.0.1-signed-ssot.json（僅包含 visibility: public 欄位，證照編號預設不公開）
  */
 window.PROFILE_DATA = {
   "meta": {
@@ -8,11 +8,11 @@ window.PROFILE_DATA = {
     "isMockFixture": false,
     "isCandidateDraft": false,
     "personaApprovedForPublish": true,
-    "approvedContentHash": "24260ebee2f80d55b86c5c699f3beba21cf13d87aace14e110471292dee62307",
+    "approvedContentHash": "2aa02617b2bec872be94a46a80b17035b9b8795cf0bb9a2ee9a5e970b1b738ca",
     "readmeApproved": true,
     "approvedReadmeHash": "3d1d19b955a275f017431eb9fbba821c7d477316c89741e25722947c194e1489",
     "aiMode": "faq_only",
-    "contentHash": "24260ebee2f80d55b86c5c699f3beba21cf13d87aace14e110471292dee62307",
+    "contentHash": "2aa02617b2bec872be94a46a80b17035b9b8795cf0bb9a2ee9a5e970b1b738ca",
     "readmeContentHash": "3d1d19b955a275f017431eb9fbba821c7d477316c89741e25722947c194e1489",
     "gasKbContentHash": "c387454f074468f5a5d0335a8fd16ff038f965c473aed47082410b3e45826476"
   },
