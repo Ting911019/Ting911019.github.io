@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Portfolio｜個人專業入口網站與 AI 履歷助理</title>
+  <meta name="description" content="資訊安全、學術研究、軟體工程、專業證照、專案生態與 AI 履歷助理入口網站。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css?v=0.3.1" />
+  <link rel="stylesheet" href="css/style.css?v=0.3.1" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">跳至主要內容</a>
+
+  <!-- 導覽列 -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand" id="nav-brand">
+        <span class="brand-badge" id="nav-avatar">PF</span>
+        <span class="brand-name" id="nav-name">Personal Portfolio</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="開啟選單" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="nav-links" aria-label="主導覽列">
+        <a href="#about" data-i18n="navAbout">個人簡介</a>
+        <a href="#timeline" data-i18n="navTimeline">成長時間軸</a>
+        <a href="#certifications" data-i18n="navCertifications">專業證照</a>
+        <a href="#research" data-i18n="navResearch">學術研究</a>
+        <a href="#projects" data-i18n="navProjects">專案展示</a>
+        <a href="#ecosystem" data-i18n="navEcosystem">生態拓撲</a>
+        <a href="#articles" data-i18n="navArticles">文章與 Demo</a>
+        <a href="#contact" data-i18n="navContact">聯絡資訊</a>
+        <div class="nav-controls">
+          <button type="button" class="btn btn-sm btn-outline" id="theme-toggle" aria-label="切換深淺色主題">深色</button>
+          <button type="button" class="btn btn-sm btn-outline lang-toggle" id="lang-toggle" aria-label="Switch language">EN</button>
+          <button type="button" class="btn btn-sm btn-primary nav-chat-btn" id="open-chat-nav" data-i18n="navAskAi">AI 助理</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- A. 個人首頁 -->
+    <section class="hero-section" id="about">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill" id="hero-availability">Personal Professional Portal</div>
+          <h1 class="hero-title">
+            <span data-i18n="heroGreeting">你好，我是</span> <span id="hero-name">Personal Portfolio</span>
+            <span class="hero-en" id="hero-en-name"></span>
+          </h1>
+          <p class="hero-subtitle" id="hero-title"></p>
+          <p class="hero-tagline" id="hero-tagline"></p>
+          <p class="hero-bio" id="hero-bio"></p>
+
+          <div class="tag-list hero-focus-areas" id="hero-focus-areas"></div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="open-chat-hero" data-i18n="heroChatCta">與 AI 履歷助理對話</button>
+            <a href="#projects" class="btn btn-outline" data-i18n="heroProjectsCta">探索專案中心</a>
+          </div>
+
+          <div class="quick-portal" aria-label="快速入口">
+            <a href="#timeline" class="quick-link" data-i18n="quickPortalTimeline">學經歷時間軸</a>
+            <a href="#certifications" class="quick-link" data-i18n="quickPortalCerts">證照中心</a>
+            <a href="#research" class="quick-link" data-i18n="quickPortalResearch">研究與論文</a>
+            <a href="#ecosystem" class="quick-link" data-i18n="quickPortalEcosystem">生態拓撲圖</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="avatar-frame">
+            <div class="profile-avatar-lg" id="hero-avatar-lg">PF</div>
+            <span class="avatar-placeholder-note" id="hero-avatar-note"></span>
+          </div>
+          <div class="profile-meta">
+            <p class="profile-location" id="hero-location"></p>
+            <p class="profile-note" data-i18n="heroMockNote">由 SSOT 同步生成</p>
+          </div>
+          <div class="highlights-grid" id="hero-highlights"></div>
+          <div class="hero-social-links" id="hero-social-links"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. 學經歷與成長時間軸 + 技能矩陣 -->
+    <section class="section section-alt" id="timeline">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="secBackgroundEyebrow">Timeline &amp; Skills</span>
+          <h2 class="section-title" data-i18n="secBackgroundTitle">學經歷與成長時間軸</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel">
+            <div class="toolbar-row">
+              <div class="filter-pills" id="timeline-filters" role="group" aria-label="時間軸分類篩選"></div>
+              <button type="button" class="btn btn-sm btn-outline" id="timeline-sort-btn">最新優先</button>
+            </div>
+            <div class="timeline" id="timeline-list"></div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title" data-i18n="panelSkills">專業技能矩陣</h3>
+            <div class="skills-stack" id="skills-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. 專業證照展示中心 -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="secCertEyebrow">Certifications Hub</span>
+          <h2 class="section-title" data-i18n="secCertTitle">專業證照展示中心</h2>
+          <p class="section-note" data-i18n="certPrivacyNote">依資安規範，證照編號預設不公開。</p>
+        </div>
+        <div class="toolbar-row">
+          <div class="filter-pills" id="cert-status-filters" role="group" aria-label="證照狀態篩選"></div>
+          <div class="filter-pills" id="cert-cat-filters" role="group" aria-label="證照領域篩選"></div>
+        </div>
+        <div class="cards-grid cards-grid-2" id="certifications-list"></div>
+      </div>
+    </section>
+
+    <!-- D. 學術研究與成果 -->
+    <section class="section section-alt" id="research">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="secResearchEyebrow">Academic Research</span>
+          <h2 class="section-title" data-i18n="secResearchTitle">學術研究與成果</h2>
+        </div>
+        <div class="toolbar-row">
+          <div class="filter-pills" id="research-filters" role="group" aria-label="研究類型篩選"></div>
+        </div>
+        <div class="cards-grid cards-grid-3" id="research-list"></div>
+      </div>
+    </section>
+
+    <!-- E. 專案展示中心 -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="secProjectsEyebrow">Project Gallery</span>
+          <h2 class="section-title" data-i18n="secProjectsTitle">專案展示中心</h2>
+        </div>
+        <div class="toolbar-row">
+          <div class="filter-pills" id="project-filters" role="group" aria-label="專案狀態篩選"></div>
+        </div>
+        <div class="cards-grid cards-grid-3" id="projects-list"></div>
+
+        <!-- GitHub 公開專案白名單同步區塊 -->
+        <div class="github-showcase" id="github-showcase">
+          <div class="github-showcase-header">
+            <h3 class="github-showcase-title" data-i18n="ghHeading">GitHub 精選公開專案（白名單同步）</h3>
+            <span class="gh-status-badge" id="gh-status-badge">Standby</span>
+          </div>
+          <p class="github-showcase-note" id="gh-status-note"></p>
+          <div class="cards-grid cards-grid-3" id="github-repos-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. 軟體生態系統互動拓撲圖 -->
+    <section class="section section-alt" id="ecosystem">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="secEcosystemEyebrow">Ecosystem Topology</span>
+          <h2 class="section-title" data-i18n="secEcosystemTitle">軟體生態系統互動拓撲圖</h2>
+          <p class="section-note" data-i18n="ecoHint">點擊或使用 Tab / Enter 鍵選取節點查看整合詳情；下方亦提供等效文字列表。</p>
+        </div>
+
+        <div class="topo-legend">
+          <span class="legend-item"><span class="legend-line legend-solid"></span><span data-i18n="ecoLegendImpl">實線：已實作整合</span></span>
+          <span class="legend-item"><span class="legend-line legend-dashed"></span><span data-i18n="ecoLegendPlan">虛線：規劃中整合</span></span>
+        </div>
+
+        <div class="topo-shell">
+          <div class="topo-svg-wrap">
+            <svg id="topology-svg" class="topology-svg" role="img" aria-label="軟體生態系統互動拓撲圖"></svg>
+          </div>
+          <div class="topo-detail-panel" id="topology-detail" aria-live="polite"></div>
+        </div>
+
+        <details class="topo-text-fallback">
+          <summary data-i18n="ecoTextHeading">節點與整合關係等效文字檢視</summary>
+          <ul id="topology-text-list"></ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- G. 技術文章與互動 Demo -->
+    <section class="section" id="articles">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="secArticlesEyebrow">Articles &amp; Demos</span>
+          <h2 class="section-title" data-i18n="secArticlesTitle">技術文章與互動 Demo</h2>
+        </div>
+        <div class="cards-grid cards-grid-3" id="articles-list"></div>
+      </div>
+    </section>
+
+    <!-- 聯絡資訊 -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <span class="section-eyebrow" data-i18n="secContactEyebrow">Get in Touch</span>
+            <h2 class="section-title" data-i18n="secContactTitle">聯絡資訊</h2>
+            <p class="contact-note" id="contact-note"></p>
+            <div class="contact-links" id="contact-links"></div>
+          </div>
+          <div class="contact-cta">
+            <h3 data-i18n="contactCtaTitle">想快速了解我的經歷？</h3>
+            <p data-i18n="contactCtaDesc">開啟 AI 履歷助理，支援深淺色介面、雙語多輪對話與零成本 FAQ 備援。</p>
+            <button type="button" class="btn btn-primary" id="open-chat-contact" data-i18n="contactCtaBtn">立即啟動 AI 助理</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="footer-year"></span> <span id="footer-name">Personal Portfolio</span>. <span data-i18n="footerDesc">Zero-build 靜態入口網站與 Google Apps Script 安全代理架構。</span></p>
+      <p class="footer-sub" data-i18n="footerSub">資料來源：SSOT 統一知識庫</p>
+    </div>
+  </footer>
+
+  <!-- 專案詳情 Modal（含 Focus Trap、Esc 關閉與焦點復原） -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="status-badge" id="modal-project-status"></span>
+          <h3 id="modal-project-title"></h3>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline" id="modal-close-btn" data-i18n="modalClose">關閉</button>
+      </div>
+      <div class="modal-body" id="modal-project-body"></div>
+    </div>
+  </div>
+
+  <!-- H. AI 履歷助理浮動按鈕 -->
+  <button type="button" class="chat-fab" id="chat-fab" aria-label="開啟 AI 履歷助理視窗" aria-expanded="false">
+    <span class="chat-fab-icon" aria-hidden="true">AI</span>
+    <span class="chat-fab-text" data-i18n="chatFab">AI 助理</span>
+  </button>
+
+  <!-- AI 履歷助理聊天視窗 -->
+  <aside class="chat-widget" id="chat-widget" aria-label="AI 履歷助理視窗" aria-hidden="true">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-title-row">
+          <span class="chat-dot"></span>
+          <h3 data-i18n="chatTitle">個人專屬 AI 履歷助理</h3>
+          <span class="mode-badge" id="chat-mode-badge">Mock 模式</span>
+        </div>
+        <p class="chat-subtitle" data-i18n="chatSubtitle">僅依據已審核公開資料回答，禁止匿名付費呼叫</p>
+      </div>
+      <div class="chat-header-actions">
+        <button type="button" class="icon-btn" id="chat-clear-btn" title="清除對話紀錄" aria-label="清除對話紀錄">↺</button>
+        <button type="button" class="icon-btn" id="chat-close-btn" title="關閉視窗" aria-label="關閉視窗">✕</button>
+      </div>
+    </div>
+
+    <div class="chat-toolbar">
+      <label for="model-select" class="model-label" data-i18n="modelLabel">模型：</label>
+      <select id="model-select" class="model-select" aria-label="選擇 AI 模型"></select>
+    </div>
+
+    <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"></div>
+    <div class="chat-suggestions" id="chat-suggestions"></div>
+
+    <form class="chat-input-form" id="chat-form">
+      <textarea id="chat-input" class="chat-input" rows="1" maxlength="500" placeholder="輸入問題... (Enter 送出)" aria-label="輸入訊息"></textarea>
+      <button type="submit" class="chat-send-btn" id="chat-send-btn" data-i18n="chatSend">送出</button>
+    </form>
+  </aside>
+
+  <script src="js/config.js?v=0.3.1"></script>
+  <script src="js/i18n.js?v=0.3.1"></script>
+  <script src="js/profile-data.js?v=0.3.1"></script>
+  <script src="js/topology.js?v=0.3.1"></script>
+  <script src="js/app.js?v=0.3.1"></script>
+</body>
+</html>

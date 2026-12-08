@@ -1,0 +1,88 @@
+/* Design Tokens — 集中管理色彩、字體、間距、圓角、陰影與深淺色主題 (WCAG AA) */
+:root {
+  --bg: #f8fafc;
+  --bg-alt: #f1f5f9;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --border-subtle: #e2e8f0;
+
+  --navy: #0f172a;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-btn-bg: #1d4ed8;
+  --primary-btn-text: #ffffff;
+  --primary-soft: #eff6ff;
+  --primary-soft-text: #1e40af;
+
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
+  --accent-soft-text: #115e59;
+
+  --warn-bg: #fef3c7;
+  --warn-text: #92400e;
+  --neutral-badge-bg: #e2e8f0;
+  --neutral-badge-text: #334155;
+
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --chat-header-bg: linear-gradient(135deg, #0f172a, #1e3a8a);
+  --chat-log-bg: #f8fafc;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.18);
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --space-section: 60px;
+  --transition-fast: 0.16s ease;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --bg-alt: #111c33;
+  --surface: #16223b;
+  --surface-elevated: #1c2b4a;
+  --text: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --border: #334155;
+  --border-subtle: #24324d;
+
+  --navy: #0f172a;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --primary-btn-bg: #2563eb;
+  --primary-btn-text: #ffffff;
+  --primary-soft: #1e3a5f;
+  --primary-soft-text: #bfdbfe;
+
+  --accent: #2dd4bf;
+  --accent-soft: #11333a;
+  --accent-soft-text: #99f6e4;
+
+  --warn-bg: #451a03;
+  --warn-text: #fde68a;
+  --neutral-badge-bg: #24324d;
+  --neutral-badge-text: #e2e8f0;
+
+  --header-bg: rgba(11, 18, 32, 0.94);
+  --chat-header-bg: linear-gradient(135deg, #0b1220, #1e3a8a);
+  --chat-log-bg: #0f172a;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
