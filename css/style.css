@@ -6,6 +6,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset, 80px);
+}
+
+main section[id],
+#main-content {
+  scroll-margin-top: var(--header-offset, 80px);
 }
 
 body {
@@ -94,6 +100,19 @@ code {
   place-items: center;
   font-size: 0.82rem;
   font-weight: 700;
+  overflow: hidden;
+}
+
+.brand-badge.has-photo,
+.profile-avatar-lg.has-photo {
+  padding: 0;
+}
+
+.avatar-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .nav-links {
@@ -185,7 +204,14 @@ code {
 
 /* Hero Section */
 .hero-section {
+  position: relative;
+  overflow-x: clip;
   padding: 52px 0 60px;
+}
+
+.hero-section > .container {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-grid {
@@ -306,48 +332,60 @@ code {
   place-items: center;
   font-size: 1.7rem;
   font-weight: 700;
+  overflow: hidden;
 }
 
 .avatar-placeholder-note {
   display: block;
-  font-size: 0.76rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
 }
 
 .profile-location {
-  margin: 0 0 4px;
-  font-weight: 600;
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  font-weight: 700;
 }
 
 .profile-note {
-  margin: 0 0 16px;
-  font-size: 0.8rem;
+  margin: 0 0 18px;
+  font-size: 0.9rem;
   color: var(--text-muted);
 }
 
 .highlights-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .highlight-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 86px;
   background: var(--bg);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 10px;
+  padding: 14px 12px;
 }
 
 .highlight-value {
   display: block;
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: clamp(1.42rem, 2.15vw, 1.875rem);
+  font-weight: 800;
+  line-height: 1.2;
   color: var(--primary);
+  overflow-wrap: anywhere;
 }
 
 .highlight-label {
-  font-size: 0.78rem;
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--text-muted);
 }
 
@@ -453,6 +491,11 @@ code {
   gap: 16px;
   border-left: 2px solid var(--border);
   padding-left: 16px;
+}
+
+.timeline.timeline-empty-list {
+  border-left: none;
+  padding-left: 0;
 }
 
 .timeline-item {

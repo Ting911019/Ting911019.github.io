@@ -1,0 +1,149 @@
+==============================================================================
+FONT COPYRIGHT & SIL OPEN FONT LICENSE 1.1 ATTRIBUTION NOTICE
+==============================================================================
+
+1. Inter (v21, weights 400-700, Latin subset)
+   Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+   Upstream Source: https://github.com/google/fonts/tree/main/ofl/inter
+
+2. Noto Sans TC (v40, weights 400-700, Traditional Chinese active subsets)
+   Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+   Designer / Publisher: Google (Noto Project Authors)
+   Upstream Source: https://github.com/google/fonts/tree/main/ofl/notosanstc
+
+Both Font Software packages are licensed under the SIL Open Font License,
+Version 1.1. The verbatim license text follows below:
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+==============================================================================
+REDISTRIBUTED WOFF2 SUBSET INVENTORY (42 files)
+==============================================================================
+- assets/fonts/inter-v21-latin.woff2 | 48368 B | sha256:7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90 | https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2
+- assets/fonts/noto-sans-tc-v40-s024.woff2 | 52936 B | sha256:3b6dc765d038d51dc2af8c8f893de4360c97d6ddd8b133bbf4073fa4734cc32c | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.24.woff2
+- assets/fonts/noto-sans-tc-v40-s026.woff2 | 42676 B | sha256:088cd1f52afad19783795550b3e1f7638d0de532052114a8a9e07855b68b6636 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.26.woff2
+- assets/fonts/noto-sans-tc-v40-s031.woff2 | 26548 B | sha256:c486db9be5cca4a8174766a32c777d908ddc9c680e99138199039444d2c4fffc | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.31.woff2
+- assets/fonts/noto-sans-tc-v40-s034.woff2 | 43728 B | sha256:0cdb041a2cec515317a2712fed379e754ac64d255a666d0ee20bf1939d716cfb | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.34.woff2
+- assets/fonts/noto-sans-tc-v40-s042.woff2 | 43848 B | sha256:790e83a902f6b90cf54bfb0830aa3c23f6f5b4841e1ee0c6a4cf981529f32901 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.42.woff2
+- assets/fonts/noto-sans-tc-v40-s044.woff2 | 39108 B | sha256:ed069b810c60b76031f8dfb42451ca4f464181c301c4a8b3e9a3c9b287cf46c7 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.44.woff2
+- assets/fonts/noto-sans-tc-v40-s046.woff2 | 43580 B | sha256:9a94e55f634e8ffee37fa17c3850ec2267ebda2305b7218f753d163d3e1f499b | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.46.woff2
+- assets/fonts/noto-sans-tc-v40-s047.woff2 | 40040 B | sha256:2f07826edf58aa3c5b3252fd0b492a5db718bc2277595e877f74a3922e522727 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.47.woff2
+- assets/fonts/noto-sans-tc-v40-s049.woff2 | 56800 B | sha256:3b751524c75e785fe22a849afb69e9ea0c8285efddf90aaf728507ad29758f4e | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.49.woff2
+- assets/fonts/noto-sans-tc-v40-s054.woff2 | 35620 B | sha256:66d434f0ae9097969fbe53aed5d2b00c09688b744144af26d6393de7cbb8aba0 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.54.woff2
+- assets/fonts/noto-sans-tc-v40-s055.woff2 | 44020 B | sha256:a28f661f37a88c395ddf477a0a0f70ad91164bdfbb0226b0bb2dfd9c93e9ee8a | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.55.woff2
+- assets/fonts/noto-sans-tc-v40-s065.woff2 | 54012 B | sha256:9387fea46c7324d4848cf259f78efde050d672007a7699744436f589d883e1e6 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.65.woff2
+- assets/fonts/noto-sans-tc-v40-s066.woff2 | 45264 B | sha256:004fb3bf3d2b2a1ac1451d6d3000899ec3714e7ac83669f850c13fa3dbf2fe51 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.66.woff2
+- assets/fonts/noto-sans-tc-v40-s068.woff2 | 33104 B | sha256:f0a253a9bdb4843e3f15371d4b00031f87fa89949a2485aded714bfcab2976cc | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.68.woff2
+- assets/fonts/noto-sans-tc-v40-s076.woff2 | 37660 B | sha256:09328e751aa3c6061d732650474a714471887eca6e24c3b07319263725c47872 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.76.woff2
+- assets/fonts/noto-sans-tc-v40-s078.woff2 | 50612 B | sha256:e90f057942f083207de756e3b8ab5bb266bdfa2f6852cb17190e5c4538d0a3f1 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.78.woff2
+- assets/fonts/noto-sans-tc-v40-s080.woff2 | 39580 B | sha256:1a86ca2076d65ff35bc1bd876b12a25fd2b694e67bd3d6e9941f1d683b39073a | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.80.woff2
+- assets/fonts/noto-sans-tc-v40-s082.woff2 | 41004 B | sha256:50205076f92c6c6b9f036baa6122940d94a90e3b955636212e2347d6eeee7704 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.82.woff2
+- assets/fonts/noto-sans-tc-v40-s084.woff2 | 26952 B | sha256:d8c6ae8d760fb0dc9e3ae738ec39d7f59c4fd8a20bdc7df24fbfd19d2139b272 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.84.woff2
+- assets/fonts/noto-sans-tc-v40-s088.woff2 | 18784 B | sha256:22a61580361ee1d7fe2b16009ee7be2209e3396073c98312d65d66a542d146a8 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.88.woff2
+- assets/fonts/noto-sans-tc-v40-s094.woff2 | 9292 B | sha256:b9845afe4397f2da8de8542a857e601a34a674ed08809071691e96c44cc1f56d | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.94.woff2
+- assets/fonts/noto-sans-tc-v40-s104.woff2 | 62948 B | sha256:978066722e0ac2678fa92b638e31c1fa5e241cd6fe4a93bbad74a2bb8a617edf | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.104.woff2
+- assets/fonts/noto-sans-tc-v40-s105.woff2 | 62408 B | sha256:15a3289663ef298196ff7d89999cb089166c81861378f106f23f5b3ab0da263a | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.105.woff2
+- assets/fonts/noto-sans-tc-v40-s106.woff2 | 63128 B | sha256:52389083c0cb10b5dc929e84930e3aebcae3da09aa59d721ce39bfc09f98e4c2 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.106.woff2
+- assets/fonts/noto-sans-tc-v40-s107.woff2 | 70104 B | sha256:1e8cef5ded9ee0e4dbd99329a02b1648334e576e619277e576dbc13616a8b99a | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.107.woff2
+- assets/fonts/noto-sans-tc-v40-s108.woff2 | 68572 B | sha256:a8bc8a4dfae3e4786a72ec6bd54d053ffb9e2609008479668302a71a5cb5c069 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.108.woff2
+- assets/fonts/noto-sans-tc-v40-s109.woff2 | 67952 B | sha256:01d7f4274d5b7028052fa63794a3797825604adbd5b51999fdc6b921998991d1 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.109.woff2
+- assets/fonts/noto-sans-tc-v40-s110.woff2 | 72236 B | sha256:9b7e654129ab88f7ee94e02818fb5eb5f8989132cf11c6416d5b9dbf296df09f | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.110.woff2
+- assets/fonts/noto-sans-tc-v40-s111.woff2 | 72816 B | sha256:abae95e3826f978b0978a2ab95ad5950083d622b0062015cd35a59bad9b57afa | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.111.woff2
+- assets/fonts/noto-sans-tc-v40-s112.woff2 | 72412 B | sha256:2f4eae1564547c8c6e7d98c99cdf9030a8818919044fbb12cb310fff6b87e962 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.112.woff2
+- assets/fonts/noto-sans-tc-v40-s113.woff2 | 71712 B | sha256:0e85e4c6e63427b665853ddc5fb776701e2468f871714ebe06e59b2d2782ffce | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.113.woff2
+- assets/fonts/noto-sans-tc-v40-s114.woff2 | 79112 B | sha256:c6e3ff02c4731e75690733704fd98cf221fb6b30a7771609da43540f2cbf4951 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.114.woff2
+- assets/fonts/noto-sans-tc-v40-s115.woff2 | 74692 B | sha256:ac5ae500abac5300c2f4ca3b3d3099b95f08ae621ad4b3cfd9070ec05d14ce99 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.115.woff2
+- assets/fonts/noto-sans-tc-v40-s116.woff2 | 73280 B | sha256:0a7164a350c89cbb4c6d93603635f716ea45b0c7e44bc36de61929fe8a9d1e5d | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.116.woff2
+- assets/fonts/noto-sans-tc-v40-s117.woff2 | 71280 B | sha256:6e5488052f51942126a739cb06b5857137bf228af36ce2efeb5fe54ca89f7ee1 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.117.woff2
+- assets/fonts/noto-sans-tc-v40-s118.woff2 | 84968 B | sha256:1c4a603f3e81bc14bd358c0cb0450a660e8ce219acc6a6aa3212bc717cfb47e4 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.118.woff2
+- assets/fonts/noto-sans-tc-v40-s119.woff2 | 74096 B | sha256:bc646cb3adcf00c25fe385d7d5379406c7b914b56f7008d81a3f93b9aef159d7 | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.119.woff2
+- assets/fonts/noto-sans-tc-v40-s120.woff2 | 71436 B | sha256:c3a3f199038b1f5e3291b5dc8a735c42b92443f0746d94ae9350d4ff01459e1a | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.120.woff2
+- assets/fonts/noto-sans-tc-v40-s121.woff2 | 65220 B | sha256:44597d9384000cefb7f5422b2b57e702c68ff7a0a7e88af5a92d883a78e75b5b | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.121.woff2
+- assets/fonts/noto-sans-tc-v40-s122.woff2 | 60092 B | sha256:60fb3c9aa8191f17e22e412909677d94e451016ed848db090b5bbaf4f93ed64b | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.122.woff2
+- assets/fonts/noto-sans-tc-v40-s123.woff2 | 36328 B | sha256:a37c636cdd34e8722012a074342a6e4b4d3f0ee6ebc0653353b77466877a22aa | https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.123.woff2
+Total WOFF2 size: 2248328 bytes

@@ -13,6 +13,9 @@ window.SITE_CONFIG = {
   // 是否啟用純公開離線 FAQ 模式（首版公開底板不連接外部 AI / 課堂 GAS）
   faqOnlyMode: true,
 
+  // 本機預覽測試參數開關（正式公開打包時強制停用）
+  allowSeasonalDebugParams: false,
+
   // 預設 AI 模型（正式環境預設使用免費路由）
   defaultModel: "openrouter/free",
 

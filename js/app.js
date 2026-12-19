@@ -7,6 +7,7 @@
 
   const savedTheme = localStorage.getItem("portfolio_theme");
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const seasonalCtrl = window.SeasonalEngine ? window.SeasonalEngine.createController() : null;
 
   const state = {
     lang: localStorage.getItem("portfolio_lang") === "en" ? "en" : "zh-Hant",
@@ -70,6 +71,41 @@
 
   function isMockMode() {
     return Boolean(!isFaqOnlyMode() && (config.useMockMode || !isValidGasEndpoint(config.gasEndpoint)));
+  }
+
+  function safeExternalUrl(rawUrl, allowSamePageAnchor) {
+    if (typeof rawUrl !== "string") return "";
+    const trimmed = rawUrl.trim();
+    if (!trimmed || /[\u0000-\u001F\u007F\s]/.test(trimmed)) return "";
+    if (allowSamePageAnchor && /^#[A-Za-z][A-Za-z0-9_-]*$/.test(trimmed)) {
+      return trimmed;
+    }
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol !== "https:" || !parsed.hostname || parsed.username || parsed.password) {
+        return "";
+      }
+      return parsed.href;
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function safeMailtoHref(rawEmail) {
+    if (typeof rawEmail !== "string") return "";
+    const trimmed = rawEmail.trim();
+    if (!trimmed || /[\u0000-\u001F\u007F\s]/.test(trimmed)) return "";
+    if (!/^[^@\s<>'"/\\]+@[^@\s<>'"/\\]+\.[^@\s<>'"/\\]+$/.test(trimmed)) return "";
+    return `mailto:${trimmed}`;
+  }
+
+  function syncHeaderOffset() {
+    const headerEl = document.querySelector(".site-header");
+    if (!headerEl || typeof headerEl.getBoundingClientRect !== "function") return;
+    const h = headerEl.getBoundingClientRect().height;
+    if (h > 0 && document.documentElement && document.documentElement.style && typeof document.documentElement.style.setProperty === "function") {
+      document.documentElement.style.setProperty("--header-offset", `${Math.ceil(h + 12)}px`);
+    }
   }
 
   function setText(id, value) {
@@ -144,6 +180,36 @@
   /* ========================
    * 2. 首頁與靜態區塊渲染
    * ======================== */
+  function safeLocalAvatarSrc(rawPath) {
+    if (typeof rawPath !== "string") return "";
+    const trimmed = rawPath.trim();
+    return /^assets\/[A-Za-z0-9_.-]+\.(?:png|jpg|jpeg|webp)$/.test(trimmed) ? trimmed : "";
+  }
+
+  function renderAvatarSlot(elId, fallbackText, avatarImageRel, altLabel) {
+    const slot = document.getElementById(elId);
+    if (!slot) return;
+    const textVal = fallbackText || "PF";
+    const safeSrc = safeLocalAvatarSrc(avatarImageRel);
+    slot.innerHTML = "";
+    if (!safeSrc) {
+      if (slot.classList) slot.classList.remove("has-photo");
+      slot.textContent = textVal;
+      return;
+    }
+    const img = document.createElement("img");
+    img.className = "avatar-photo-img";
+    img.src = safeSrc;
+    img.alt = altLabel || textVal;
+    img.addEventListener("error", () => {
+      if (slot.classList) slot.classList.remove("has-photo");
+      slot.innerHTML = "";
+      slot.textContent = textVal;
+    });
+    if (slot.classList) slot.classList.add("has-photo");
+    slot.appendChild(img);
+  }
+
   function renderProfile() {
     const dict = t();
     const prof = getLocaleProfile();
@@ -151,7 +217,7 @@
 
     const engSuffix = basic.englishName ? ` (${basic.englishName})` : "";
     document.title = `${basic.name || "Portfolio"}${engSuffix}｜Personal Portfolio`;
-    setText("nav-avatar", basic.avatarText);
+    renderAvatarSlot("nav-avatar", basic.avatarText, basic.avatarImage, basic.name || basic.avatarText);
     setText("nav-name", basic.name);
     setText("hero-availability", basic.availability);
     setText("hero-name", basic.name);
@@ -159,7 +225,7 @@
     setText("hero-title", basic.title);
     setText("hero-tagline", basic.tagline);
     setText("hero-bio", basic.bio);
-    setText("hero-avatar-lg", basic.avatarText);
+    renderAvatarSlot("hero-avatar-lg", basic.avatarText, basic.avatarImage, basic.name || basic.avatarText);
     setText("hero-avatar-note", basic.avatarPlaceholderLabel || "");
     setText("hero-location", basic.location);
     setText("footer-year", String(new Date().getFullYear()));
@@ -195,16 +261,18 @@
     const socialEl = document.getElementById("hero-social-links");
     if (socialEl) {
       socialEl.innerHTML = "";
-      if (contact.github) {
+      const ghHeroUrl = safeExternalUrl(contact.github);
+      if (ghHeroUrl) {
         const a = createEl("a", "btn btn-sm btn-outline", "GitHub");
-        a.href = contact.github;
+        a.href = ghHeroUrl;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         socialEl.appendChild(a);
       }
-      if (contact.linkedin) {
+      const liHeroUrl = safeExternalUrl(contact.linkedin);
+      if (liHeroUrl) {
         const a = createEl("a", "btn btn-sm btn-outline", "LinkedIn");
-        a.href = contact.linkedin;
+        a.href = liHeroUrl;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         socialEl.appendChild(a);
@@ -228,9 +296,9 @@
     if (contactEl) {
       contactEl.innerHTML = "";
       const rows = [];
-      if (contact.email) rows.push({ label: "Email: ", text: contact.email, href: `mailto:${contact.email}` });
-      if (contact.github) rows.push({ label: "GitHub: ", text: contact.github, href: contact.github });
-      if (contact.linkedin) rows.push({ label: "LinkedIn: ", text: contact.linkedin, href: contact.linkedin });
+      if (contact.email) rows.push({ label: "Email: ", text: contact.email, href: safeMailtoHref(contact.email) || null });
+      if (contact.github) rows.push({ label: "GitHub: ", text: contact.github, href: safeExternalUrl(contact.github) || null });
+      if (contact.linkedin) rows.push({ label: "LinkedIn: ", text: contact.linkedin, href: safeExternalUrl(contact.linkedin) || null });
       if (contact.location) rows.push({ label: state.lang === "en" ? "Location: " : "地點：", text: contact.location, href: null });
       rows.forEach((row) => {
         const item = createEl("div", "contact-link-item");
@@ -238,7 +306,7 @@
         if (row.href) {
           const a = createEl("a", "", row.text);
           a.href = row.href;
-          if (row.href.startsWith("http")) {
+          if (row.href.startsWith("https://")) {
             a.target = "_blank";
             a.rel = "noopener noreferrer";
           }
@@ -312,15 +380,54 @@
       .slice()
       .sort((a, b) => (state.timelineDesc ? b.sortOrder - a.sortOrder : a.sortOrder - b.sortOrder));
 
+    const gridEl = listEl.closest ? listEl.closest(".two-col-grid") : null;
+    if (gridEl && gridEl.classList) {
+      gridEl.classList.toggle("is-filtered", state.timelineFilter !== "all" || items.length === 0);
+    }
+
+    if (items.length === 0) {
+      listEl.classList.add("timeline-empty-list");
+      const emptyMsg = state.timelineFilter === "award"
+        ? (dict.timelineEmptyAward || "目前尚無公開之競賽與榮譽紀錄。")
+        : (dict.timelineEmptyGeneric || "此分類目前尚無公開紀錄。");
+      listEl.appendChild(createEl("div", "empty-state", emptyMsg));
+      return;
+    }
+
+    listEl.classList.remove("timeline-empty-list");
     items.forEach((tm) => {
       const node = createEl("div", "timeline-item");
       const meta = createEl("div", "timeline-meta");
-      meta.appendChild(createEl("span", "timeline-period", tm.period));
-      meta.appendChild(createEl("span", "tag tag-neutral", catLabels[tm.category] || tm.category));
+      const periodLabel = tm.dateDetail ? `${tm.period} (${tm.dateDetail})` : tm.period;
+      meta.appendChild(createEl("span", "timeline-period", periodLabel));
+      const subtypeMap = {
+        competition: dict.honorTypeCompetition || catLabels.award,
+        award: dict.honorTypeAward || catLabels.award,
+        honor: dict.honorTypeHonor || catLabels.award
+      };
+      const badgeLabel = tm.category === "award" && tm.honorsSubtype && subtypeMap[tm.honorsSubtype]
+        ? subtypeMap[tm.honorsSubtype]
+        : (catLabels[tm.category] || tm.category);
+      meta.appendChild(createEl("span", "tag tag-neutral", badgeLabel));
+      if (tm.teamScope === "individual" || tm.teamScope === "team") {
+        const scopeText = tm.teamScope === "team" ? (dict.scopeTeam || "Team") : (dict.scopeIndividual || "Individual");
+        meta.appendChild(createEl("span", "tag", scopeText));
+      }
       node.appendChild(meta);
-      node.appendChild(createEl("h4", "timeline-title", tm.title));
+      const titleSuffix = tm.prize ? ` — ${tm.prize}` : "";
+      node.appendChild(createEl("h4", "timeline-title", `${tm.title || ""}${titleSuffix}`));
       node.appendChild(createEl("div", "timeline-org", tm.organization));
       node.appendChild(createEl("p", "timeline-desc", tm.description));
+      const tmVerifyUrl = safeExternalUrl(tm.verifyUrl);
+      if (tmVerifyUrl) {
+        const link = createEl("a", "btn btn-sm btn-outline", dict.certVerifyLink || "Verify");
+        link.href = tmVerifyUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        const actWrap = createEl("div", "card-actions");
+        actWrap.appendChild(link);
+        node.appendChild(actWrap);
+      }
       listEl.appendChild(node);
     });
   }
@@ -377,9 +484,10 @@
         card.appendChild(meta);
         card.appendChild(createEl("h3", "card-title", cert.name));
         card.appendChild(createEl("p", "card-subtitle", `${dict.certDateLabel}${cert.date} | ${dict.certExpiryLabel}${cert.expiry}`));
-        if (cert.verifyUrl) {
+        const certVerifyUrl = safeExternalUrl(cert.verifyUrl);
+        if (certVerifyUrl) {
           const link = createEl("a", "btn btn-sm btn-outline", dict.certVerifyLink);
-          link.href = cert.verifyUrl;
+          link.href = certVerifyUrl;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           card.appendChild(createEl("div", "card-actions")).appendChild(link);
@@ -432,9 +540,10 @@
         if (res.doi) {
           card.appendChild(createEl("p", "card-subtitle", `DOI: ${res.doi}`));
         }
-        if (res.paperUrl) {
+        const paperHref = safeExternalUrl(res.paperUrl);
+        if (paperHref) {
           const a = createEl("a", "btn btn-sm btn-outline", "Link");
-          a.href = res.paperUrl;
+          a.href = paperHref;
           a.target = "_blank";
           a.rel = "noopener noreferrer";
           card.appendChild(createEl("div", "card-actions")).appendChild(a);
@@ -549,15 +658,21 @@
     addSection(dict.modalVersion, proj.version || "-");
 
     const links = createEl("div", "card-actions");
-    if (proj.demoUrl) {
+    const projDemoUrl = safeExternalUrl(proj.demoUrl, true);
+    if (projDemoUrl) {
       const a = createEl("a", "btn btn-sm btn-primary", dict.modalDemoLink);
-      a.href = proj.demoUrl;
+      a.href = projDemoUrl;
+      if (projDemoUrl.startsWith("https://")) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
       a.addEventListener("click", closeProjectModal);
       links.appendChild(a);
     }
-    if (proj.repoUrl) {
+    const projRepoUrl = safeExternalUrl(proj.repoUrl);
+    if (projRepoUrl) {
       const a = createEl("a", "btn btn-sm btn-outline", dict.modalRepoLink);
-      a.href = proj.repoUrl;
+      a.href = projRepoUrl;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       links.appendChild(a);
@@ -644,10 +759,15 @@
       card.appendChild(meta);
       card.appendChild(createEl("h3", "card-title", art.title));
       card.appendChild(createEl("p", "card-desc", art.summary));
-      if (art.demoUrl) {
+      const artDemoUrl = safeExternalUrl(art.demoUrl, true);
+      if (artDemoUrl) {
         const a = createEl("a", "btn btn-sm btn-outline", dict.artLaunchDemo);
-        a.href = art.demoUrl;
-        if (art.demoUrl === "#chat-fab") {
+        a.href = artDemoUrl;
+        if (artDemoUrl.startsWith("https://")) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        if (artDemoUrl === "#chat-fab") {
           a.addEventListener("click", (e) => {
             e.preventDefault();
             document.getElementById("chat-fab").click();
@@ -672,7 +792,7 @@
 
     listEl.innerHTML = "";
     const allowlist = Array.isArray(ghCfg.approvedRepos) ? ghCfg.approvedRepos : [];
-    if (!ghCfg.allowPublicSync || !ghCfg.username || allowlist.length === 0) {
+    if (isFaqOnlyMode() || !ghCfg.allowPublicSync || !ghCfg.username || allowlist.length === 0) {
       badgeEl.textContent = "Standby";
       noteEl.textContent = dict.ghDisabledNote;
       return;
@@ -720,9 +840,10 @@
         card.appendChild(meta);
         card.appendChild(createEl("h3", "card-title", repo.name));
         card.appendChild(createEl("p", "card-desc", repo.description || ""));
-        if (repo.html_url) {
+        const ghRepoUrl = safeExternalUrl(repo.html_url);
+        if (ghRepoUrl) {
           const link = createEl("a", "btn btn-sm btn-outline", "GitHub");
-          link.href = repo.html_url;
+          link.href = ghRepoUrl;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           card.appendChild(link);
@@ -767,6 +888,7 @@
         state.lang = state.lang === "zh-Hant" ? "en" : "zh-Hant";
         localStorage.setItem("portfolio_lang", state.lang);
         applyI18nLabels();
+        if (seasonalCtrl) seasonalCtrl.setLanguage(state.lang);
         renderProfile();
         initGitHubShowcase();
         if (state.history.length === 0) renderWelcomeMessage();
@@ -1050,8 +1172,13 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     applyTheme();
+    if (seasonalCtrl) seasonalCtrl.init(state.lang);
     applyI18nLabels();
     renderProfile();
+    syncHeaderOffset();
+    if (typeof window.addEventListener === "function") {
+      window.addEventListener("resize", syncHeaderOffset);
+    }
     initGitHubShowcase();
     initNavigation();
     initModalAccessibility();
